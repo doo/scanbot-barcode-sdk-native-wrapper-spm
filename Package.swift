@@ -7,19 +7,26 @@ let package = Package(
         .iOS(.v15)
     ],
     products: [
-        .library(name: "ScanbotBarcodeSDKWrapper", targets: ["ScanbotBarcodeSDKWrapper"]),
-        .library(name: "ScanbotBarcodeScannerSDK", targets: ["ScanbotBarcodeScannerSDK"]),
+        .library(
+            name: "ScanbotBarcodeSDKWrapper",
+            targets: ["ScanbotBarcodeSDKWrapper", "ScanbotBarcodeSDKWrapperDependencies"]
+        ),
+    ],
+    dependencies: [
+        .package(url: "https://github.com/doo/scanbot-barcode-scanner-sdk-ios-spm", exact: "11.0.0-RC8")
     ],
     targets: [
         .binaryTarget(
             name: "ScanbotBarcodeSDKWrapper",
-            url: "https://download.scanbot.io/sdk/barcode-sdk-wrapper/ios/xcframework/scanbot-barcode-sdk-wrapper-xcframework-10.0.12.zip",
-            checksum: "bccc6cde34b2cdb5ad9f29bcd78bb9edd14e783e4792c31b28e24bce07b608a4"
+            url: "https://download.scanbot.io/sdk/barcode-sdk-wrapper/ios/xcframework/scanbot-barcode-sdk-wrapper-xcframework-11.0.0.zip",
+            checksum: "db1cb6681027c1c27a46174d643555063b6b2469145a71faf6284147bc9fea43"
         ),
-        .binaryTarget(
-            name: "ScanbotBarcodeScannerSDK",
-            url: "https://download.scanbot.io/barcode-scanner-sdk/ios/xcframeworks/scanbot-ios-barcode-scanner-sdk-xcframework-10.0.1.zip",
-            checksum: "cb226aae68514ff00e1acdcd684e25654c41c66b018c9d525c1c472b05d8c5a3"
+        .target(
+            name: "ScanbotBarcodeSDKWrapperDependencies",
+            dependencies: [
+                .product(name: "ScanbotBarcodeScannerSDK", package: "scanbot-barcode-scanner-sdk-ios-spm")
+            ],
+            path: "Sources/ScanbotBarcodeSDKWrapperDependencies"
         )
     ]
 )
